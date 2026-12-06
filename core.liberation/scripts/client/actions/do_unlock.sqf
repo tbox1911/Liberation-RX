@@ -16,9 +16,5 @@ if (typeOf _vehicle in uavs_vehicles) then {
 	player enableUAVConnectability [_vehicle, true];
 };
 
-if (!local _vehicle) then {
-	[_vehicle, clientOwner] remoteExec ["setOwner", 2];
-};
-
 sleep 0.5;
 GRLIB_vehicle_lock = true;

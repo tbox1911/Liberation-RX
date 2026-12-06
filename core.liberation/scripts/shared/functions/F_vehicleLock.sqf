@@ -1,6 +1,8 @@
 params [ "_vehicle", "_cmd", ["_uid",""]];
 if (isNull _vehicle) exitWith {};
 
+if (!local _vehicle) then { diag_log format ["--- LRX Error: Vehicle %1 is not local! (%2)", _vehicle, _cmd] };
+
 switch (_cmd) do {
 	case "lock" : {
 		_vehicle setVehicleLock "LOCKED";

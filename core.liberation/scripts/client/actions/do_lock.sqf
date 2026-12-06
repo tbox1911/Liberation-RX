@@ -29,9 +29,5 @@ if (_new_owner) then {
 	gamelogic globalChat localize "STR_DO_LOCK_MSG";
 };
 
-if (!local _vehicle) then {
-	[_vehicle, clientOwner] remoteExec ["setOwner", 2];
-};
-
 sleep 0.5;
 GRLIB_vehicle_lock = true;
