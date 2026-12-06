@@ -1,5 +1,6 @@
 waitUntil {sleep 1; !isNil "GRLIB_init_server"};
 
+private _total_sectors = count sectors_allSectors;
 private _blufor_sectors = [];
 
 active_sectors = [];
@@ -20,6 +21,7 @@ while { _loop } do {
 		publicVariable "blufor_sectors";
 	};
 
+	GRLIB_capture_ratio = ((count blufor_sectors) / _total_sectors);
 	opforcap_max = (opforcap >= GRLIB_opforcap);
 
 	publicVariable "civcap";

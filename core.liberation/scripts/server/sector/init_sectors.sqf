@@ -63,3 +63,13 @@ sectors_airSpawn = [];
 		sectors_allSectors pushback _x;
 	};
 } foreach allMapMarkers;
+
+if (count sectors_allSectors == 0) then {
+	abort_loading_msg = format [
+	"********************************\n
+	FATAL! - No mission markers found on the Map.\n\n
+	Loading Aborted to protect data integrity.\n
+	Please contact the mission author.\n
+	*********************************"];
+	abort_loading = true;
+};
