@@ -26,11 +26,6 @@ private _marker = "";
 private _helped = false;
 private _vehicle_damage = 0;
 
-// Behaviour
-_grp setCombatMode "BLUE";
-_grp setBehaviourStrong "CARELESS";
-_grp setSpeedMode "NORMAL";
-
 private _delay = (200 + floor random 200);
 private _trigger = (time + _delay);
 while { alive _vehicle && alive _driver } do {
@@ -39,18 +34,6 @@ while { alive _vehicle && alive _driver } do {
 		_vehicle setPos [(getposATL _vehicle) select 0, (getposATL _vehicle) select 1, 0.5];
 		_vehicle setVectorUp (surfaceNormal getPos _vehicle);
 		sleep 1;
-	};
-
-	// Check driver
-	if (driver _vehicle != _driver) then {
-		_vehicle lockDriver false;
-		_vehicle setVehicleLock "UNLOCKED";
-		sleep 0.5;
-		_driver moveInDriver _vehicle;
-		_driver assignAsDriver _vehicle;
-		sleep 0.5;
-		_vehicle lockDriver true;
-		_vehicle setVehicleLock "LOCKED";
 	};
 
 	// Shit happens...
@@ -63,6 +46,9 @@ while { alive _vehicle && alive _driver } do {
 		_event_stared = true;
 		diag_log format ["Civilian vehicle %1 incident %2 at %3", typeOf _vehicle, _incd , time];
 		_vehicle setVariable ["GRLIB_civ_incd", _incd, true];
+		_grp setCombatMode "BLUE";
+		_grp setBehaviourStrong "CARELESS";
+		_grp setSpeedMode "NORMAL";
 		doStop _driver;
 		sleep 3;
 
@@ -97,6 +83,17 @@ while { alive _vehicle && alive _driver } do {
 	if (_event_stared) then {
 		_helped = false;
 		while { alive _vehicle && alive _driver && !_helped } do {
+			// Check driver
+			if (driver _vehicle != _driver) then {
+				_vehicle lockDriver false;
+				_vehicle setVehicleLock "UNLOCKED";
+				sleep 0.5;
+				_driver moveInDriver _vehicle;
+				_driver assignAsDriver _vehicle;
+				sleep 0.5;
+				_vehicle lockDriver true;
+				_vehicle setVehicleLock "LOCKED";
+			};
 			if (_incd == _incd_repair && ([_vehicle] call F_getVehicleDamage) < _vehicle_damage) then { _helped = true };
 			if (_incd == _incd_fuel && fuel _vehicle >= 0.20) then { _helped = true };
 			if (time > _wait_max) then { _helped = true };
