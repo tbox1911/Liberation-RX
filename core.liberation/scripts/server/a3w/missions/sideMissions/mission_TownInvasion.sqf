@@ -67,7 +67,8 @@ _failedExec = {
 
 _successExec = {
 	// spawn some crates in the middle of town (Town marker position)
-	[basic_weapon_typename, _missionPos, false] call boxSetup;
+	private _spawn_pos = ([_missionPos, 80] call F_getRandomPos);
+	[basic_weapon_typename, _spawn_pos, false] call boxSetup;
 
 	private _rwd_ammo = (100 + floor(random 100));
 	private _rwd_fuel = (10 + floor(random 10));

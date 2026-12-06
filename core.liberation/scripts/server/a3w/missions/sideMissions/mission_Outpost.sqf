@@ -61,7 +61,8 @@ _successExec = {
 	_successHintMessage = "STR_OUTPOST_MESSAGE2";
 	for "_i" from 0 to 1 do {
 		_box = selectRandom [fuelbarrel_typename, ammobox_b_typename, ammobox_o_typename, ammobox_i_typename, fuelbarrel_typename];
-		[_box, _missionPos, false] call boxSetup;
+		private _spawn_pos = ([_missionPos, 80] call F_getRandomPos);
+		[_box, _spawn_pos, false] call boxSetup;
 	};
 
 	{

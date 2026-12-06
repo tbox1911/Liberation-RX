@@ -15,8 +15,10 @@ _setupObjects = {
 	_nbUnits = [] call getNbUnits;
 	_aiGroup = [_missionPos, _nbUnits, "divers"] call createCustomGroup;
 	(crew _vehicle) joinSilent _aiGroup;
-	_box1 = [ammobox_o_typename, _missionPos getPos [10, floor random 360], true] call boxSetup;
-	_box2 = [ammobox_o_typename, _missionPos getPos [10, floor random 360], true] call boxSetup;
+	private _spawn_pos = ([_missionPos, 80] call F_getRandomPos);
+	_box1 = [ammobox_o_typename, _spawn_pos, true] call boxSetup;
+	_spawn_pos = ([_missionPos, 80] call F_getRandomPos);
+	_box2 = [ammobox_o_typename, _spawn_pos, true] call boxSetup;
 	_missionPicture = getText (configFile >> "CfgVehicles" >> "O_Boat_Armed_01_hmg_F" >> "picture");
 	_missionHintText = "STR_SUNKEN_MESSAGE1";
 	true;

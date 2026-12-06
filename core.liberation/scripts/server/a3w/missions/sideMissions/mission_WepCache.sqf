@@ -16,9 +16,12 @@ _setupObjects = {
     	diag_log format ["--- LRX Error: side mission %1, cannot find spawn point!", localize _missionType];
     	false;
 	};
-	_box1 = [ammobox_o_typename, _missionPos, true] call boxSetup;
-	_box2 = [ammobox_o_typename, _missionPos, true] call boxSetup;
-	_box3 = [basic_weapon_typename, _missionPos, true] call boxSetup;
+	private _spawn_pos = ([_missionPos, 80] call F_getRandomPos);
+	_box1 = [ammobox_o_typename, _spawn_pos, true] call boxSetup;
+	_spawn_pos = ([_missionPos, 80] call F_getRandomPos);
+	_box2 = [ammobox_o_typename, _spawn_pos, true] call boxSetup;
+	_spawn_pos = ([_missionPos, 80] call F_getRandomPos);
+	_box3 = [basic_weapon_typename, _spawn_pos, true] call boxSetup;
 	[_missionPos, 30] call createlandmines;
 	_aiGroup = [_missionPos, _nbUnits, "infantry"] call createCustomGroup;
 	_missionPicture = "\A3\Static_f_gamma\data\ui\gear_StaticTurret_GMG_CA.paa";

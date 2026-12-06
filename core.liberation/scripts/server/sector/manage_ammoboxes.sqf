@@ -20,9 +20,9 @@ if !(_sector in GRLIB_military_sectors_already_activated) then {
 			_vehicle enableSimulationGlobal true;
 		};
 		for "_i" from 1 to _crates_amount do {
-			_newbox = [ammobox_o_typename, markerpos _sector, true] call boxSetup;
+			private _spawn_pos = ([markerPos _sector, 80] call F_getRandomPos);
+			_newbox = [ammobox_o_typename, _spawn_pos, true] call boxSetup;
 			[_newbox] call F_clearCargo;
-			sleep 0.5;
 		};
 	};
 	[markerPos _sector] spawn manage_intels;

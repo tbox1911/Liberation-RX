@@ -73,8 +73,10 @@ _successExec = {
 		sleep 2;
 		private _sea_deep = round ((getPosATL _veh select 2) - (getPosASL _veh select 2));
 		if (_sea_deep <= 20) then {
-			[ammobox_o_typename, getPos _veh, false] call boxSetup;
-			[ammobox_o_typename, getPos _veh, false] call boxSetup;
+			private _spawn_pos = ([getPos _veh, 80] call F_getRandomPos);
+			[ammobox_o_typename, _spawn_pos, false] call boxSetup;
+			_spawn_pos = ([getPos _veh, 80] call F_getRandomPos);
+			[ammobox_o_typename, _spawn_pos, false] call boxSetup;
 		};
 	};
 	_successHintMessage = "STR_HOSTILE_HELI_MESSAGE2";

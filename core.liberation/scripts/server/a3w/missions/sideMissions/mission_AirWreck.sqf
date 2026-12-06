@@ -21,9 +21,13 @@ _setupObjects = {
 	_vehicle setpos (getpos _vehicle);
 	_smoke = GRLIB_sar_fire createVehicle _missionPos;
 	_smoke attachTo [_vehicle, [0, 1.5, 0]];
-	_box1 = [ammobox_b_typename, _missionPos, true] call boxSetup;
-	_box2 = [ammobox_b_typename, _missionPos, true] call boxSetup;
-	_box3 = [basic_weapon_typename, _missionPos, true] call boxSetup;
+
+	private _spawn_pos = ([_missionPos, 80] call F_getRandomPos);
+	_box1 = [ammobox_b_typename, _spawn_pos, true] call boxSetup;
+	_spawn_pos = ([_missionPos, 80] call F_getRandomPos);
+	_box2 = [ammobox_b_typename, _spawn_pos, true] call boxSetup;
+	_spawn_pos = ([_missionPos, 80] call F_getRandomPos);
+	_box3 = [basic_weapon_typename, _spawn_pos, true] call boxSetup;
 
 	[_missionPos, 30] call createlandmines;
 	_aiGroup = [getPos _vehicle, _nbUnits, "infantry"] call createCustomGroup;

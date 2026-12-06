@@ -148,8 +148,10 @@ _successExec = {
 	publicVariable "GRLIB_A3W_Mission_MR_START";
 	publicVariable "GRLIB_A3W_Mission_MR_BLUFOR";
 	publicVariable "GRLIB_A3W_Mission_MR_OPFOR";
-	[basic_weapon_typename, _missionPos, false] call boxSetup;
-	[ammobox_i_typename, _missionPos, false] call boxSetup;
+	private _spawn_pos = ([_missionPos, 80] call F_getRandomPos);
+	[basic_weapon_typename, _spawn_pos, false] call boxSetup;
+	_spawn_pos = ([_missionPos, 80] call F_getRandomPos);
+	[ammobox_i_typename, _spawn_pos, false] call boxSetup;
 	_successHintMessage = ["STR_RESISTANCE_MESSAGE3", sideMissionColor, _location_name];
 };
 

@@ -159,7 +159,8 @@ _successExec = {
 	deleteMarker "GRLIB_A3W_Mission_SD_Marker";
 	for "_i" from 1 to 2 do {
 		private _box = selectRandom [ammobox_i_typename, ammobox_b_typename, ammobox_o_typename];
-		[_box, getPosATL _quest_item, false] call boxSetup;
+		private _spawn_pos = ([getPosATL _quest_item, 80] call F_getRandomPos);
+		[_box, _spawn_pos, false] call boxSetup;
 	};
 	deleteVehicle _quest_item;
 	GRLIB_A3W_Mission_SD = nil;

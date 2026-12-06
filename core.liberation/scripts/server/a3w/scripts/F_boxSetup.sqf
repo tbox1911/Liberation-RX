@@ -28,5 +28,6 @@ if (["A3_", GRLIB_mod_west, true] call F_startsWith && _type == basic_weapon_typ
 	[_box, _box_refill] call fn_refillbox;
 };
 
+sleep 0.5;
 _box spawn { sleep 3; _this allowDamage true };
 _box;
