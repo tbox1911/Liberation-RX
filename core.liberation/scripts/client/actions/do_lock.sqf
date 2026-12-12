@@ -5,12 +5,8 @@ GRLIB_vehicle_lock = false;
 
 private _new_owner = ((_vehicle getVariable ["GRLIB_vehicle_owner", ""]) != PAR_Grp_ID);
 
-if (local _vehicle) then {
-	[_vehicle, "lock", PAR_Grp_ID] call F_vehicleLock;
-} else {
-	[_vehicle, "lock", PAR_Grp_ID] remoteExec ["vehicle_lock_remote_call", 2];
-	sleep 1;
-};
+[_vehicle] call F_vehicleGetOwnership;
+[_vehicle, "lock", PAR_Grp_ID] call F_vehicleLock;
 
 {
 	if !(_x getVariable ["GRLIB_vehicle_owner", ""] in ["public", "server"]) then {

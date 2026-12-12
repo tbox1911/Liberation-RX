@@ -3,12 +3,8 @@ if (isNil "_vehicle") exitWith {};
 
 GRLIB_vehicle_lock = false;
 
-if (local _vehicle) then {
-	[_vehicle, "abandon"] call F_vehicleLock;
-} else {
-	[_vehicle, "abandon"] remoteExec ["vehicle_lock_remote_call", 2];
-	sleep 1;
-};
+[_vehicle] call F_vehicleGetOwnership;
+[_vehicle, "abandon"] call F_vehicleLock;
 
 {
     if !(_x getVariable ["GRLIB_vehicle_owner", ""] in ["public", "server"]) then {

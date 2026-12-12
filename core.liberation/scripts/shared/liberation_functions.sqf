@@ -116,6 +116,7 @@ F_unitSemiWounded = compileFinal preprocessFileLineNumbers "scripts\shared\funct
 F_UpdateSquadInfo = compileFinal preprocessFileLineNumbers "scripts\shared\functions\F_UpdateSquadInfo.sqf";
 F_vehicleClean = compileFinal preprocessFileLineNumbers "scripts\shared\functions\F_vehicleClean.sqf";
 F_vehicleDefense = compileFinal preprocessFileLineNumbers "scripts\shared\functions\F_vehicleDefense.sqf";
+F_vehicleGetOwnership = compileFinal preprocessFileLineNumbers "scripts\shared\functions\F_vehicleGetOwnership.sqf";
 F_vehicleLock = compileFinal preprocessFileLineNumbers "scripts\shared\functions\F_vehicleLock.sqf";
 F_vehicleNeedRepair = compileFinal preprocessFileLineNumbers "scripts\shared\functions\F_vehicleNeedRepair.sqf";
 F_vehiclePreset = compileFinal preprocessFileLineNumbers "scripts\shared\functions\F_vehiclePreset.sqf";
