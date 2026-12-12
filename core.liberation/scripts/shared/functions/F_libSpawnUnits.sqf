@@ -15,6 +15,10 @@ if (isNull _grp) exitWith { diag_log "--- LRX Error: cannot create group."; grpN
 _grp setCombatMode "WHITE";
 _grp setBehaviourStrong "AWARE";
 
+// Infantry Types: 
+// infantry, militia, cargo, bandits, building, divers, para, guards, 
+// medics, resistance, infantry-friendly, prisoner
+
 if (_type == "para") then {
 	diag_log format ["Spawn (%1) %2 Units (%3-%4)", count _classname, _type, _side, _grp];
 } else {
@@ -125,7 +129,12 @@ if (count _units == 0) exitWith { diag_log "--- LRX Error: created group is empt
 	sleep 10;
 	{
 		_x allowDamage true;
-		if (_type in ["militia", "infantry"]) then { [_x] spawn F_fixPosUnit };
+		if !(_type in ["building", "diver", "guards", "para", "prisoner"]) then {
+			[_x] call F_fixPosUnit;
+			_x switchMove "AmovPercMwlkSrasWrflDf";
+			_x playMoveNow "AmovPercMwlkSrasWrflDf";
+			sleep 1;
+		};
 		sleep 0.1;
 	} forEach _units;
 };
