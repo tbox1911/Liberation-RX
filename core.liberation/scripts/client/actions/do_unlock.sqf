@@ -1,7 +1,7 @@
 params ["_vehicle"];
 if (isNil "_vehicle") exitWith {};
 
-GRLIB_vehicle_lock = false;
+GRLIB_vehicle_lock = true;
 
 [_vehicle] call F_vehicleGetOwnership;
 [_vehicle, "unlock"] call F_vehicleLock;
@@ -12,5 +12,5 @@ if (typeOf _vehicle in uavs_vehicles) then {
 	player enableUAVConnectability [_vehicle, true];
 };
 
-sleep 0.5;
-GRLIB_vehicle_lock = true;
+sleep 1;
+GRLIB_vehicle_lock = false;

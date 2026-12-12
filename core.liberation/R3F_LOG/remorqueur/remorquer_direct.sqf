@@ -14,6 +14,7 @@ if (R3F_LOG_mutex_local_verrou) then {
 	hintC STR_R3F_LOG_mutex_action_en_cours;
 } else {
 	R3F_LOG_mutex_local_verrou = true;
+	GRLIB_vehicle_lock = true;
 
 	private _objet = _this select 0;
 	private _remorqueur = objNull;
@@ -101,9 +102,9 @@ if (R3F_LOG_mutex_local_verrou) then {
 			// Lock Vehicles
 			if (_objet isKindOf "AllVehicles") then {
 				[_objet] call F_vehicleGetOwnership;
-				[_objet, "lock", PAR_Grp_ID] call F_vehicleLock;				
+				[_objet, "lock", PAR_Grp_ID] call F_vehicleLock;
 			};
-			
+
 			R3F_LOG_objet_selectionne = objNull;
 
 			detach player;
@@ -129,4 +130,5 @@ if (R3F_LOG_mutex_local_verrou) then {
 	};
 
 	R3F_LOG_mutex_local_verrou = false;
+	GRLIB_vehicle_lock = false;
 };

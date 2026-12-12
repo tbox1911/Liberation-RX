@@ -1,7 +1,7 @@
 params ["_vehicle"];
 if (isNil "_vehicle") exitWith {};
 
-GRLIB_vehicle_lock = false;
+GRLIB_vehicle_lock = true;
 
 private _new_owner = ((_vehicle getVariable ["GRLIB_vehicle_owner", ""]) != PAR_Grp_ID);
 
@@ -25,5 +25,5 @@ if (_new_owner) then {
 	gamelogic globalChat localize "STR_DO_LOCK_MSG";
 };
 
-sleep 0.5;
-GRLIB_vehicle_lock = true;
+sleep 1;
+GRLIB_vehicle_lock = false;

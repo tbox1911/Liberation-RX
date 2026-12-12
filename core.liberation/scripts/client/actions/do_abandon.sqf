@@ -1,7 +1,7 @@
 params ["_vehicle"];
 if (isNil "_vehicle") exitWith {};
 
-GRLIB_vehicle_lock = false;
+GRLIB_vehicle_lock = true;
 
 [_vehicle] call F_vehicleGetOwnership;
 [_vehicle, "abandon"] call F_vehicleLock;
@@ -15,4 +15,4 @@ GRLIB_vehicle_lock = false;
 hintSilent format [localize "STR_DO_ABANDON", [typeOf _vehicle] call F_getLRXName];
 
 sleep 1;
-GRLIB_vehicle_lock = true;
+GRLIB_vehicle_lock = false;

@@ -120,7 +120,7 @@ enableEnvironment [true, true];
 R3F_LOG_joueur_deplace_objet = objNull;
 GRLIB_player_spawned = false;
 GRLIB_player_is_menuok = false;
-GRLIB_vehicle_lock = true;
+GRLIB_vehicle_lock = false;
 GRLIB_arsenal_open = false;
 
 GRLIB_ActionDist_3 = 3;
