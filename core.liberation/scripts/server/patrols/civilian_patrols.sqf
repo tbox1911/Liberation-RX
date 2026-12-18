@@ -7,8 +7,10 @@ manage_one_civilian_patrol = compileFinal preprocessFileLineNumbers "scripts\ser
 sleep 200;
 diag_log "--- LRX Starting Civilian Manager";
 
+GRLIB_civilians_veh_incd = 0;
 GRLIB_civilians_current = 0;
 publicVariable "GRLIB_civilians_current";
+publicVariable "GRLIB_civilians_veh_incd";
 
 while {true} do {
 	if (GRLIB_civilians_current < GRLIB_civilians_amount && diag_fps > 25) then {

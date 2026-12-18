@@ -37,13 +37,15 @@ while { alive _vehicle && alive _driver } do {
 	};
 
 	// Shit happens...
-	if (!_event_stared && time > _trigger) then {
+	if (!_event_stared && GRLIB_civilians_veh_incd <= 5 && time > _trigger) then {
 		_incd = selectRandom [0,0,0,0,_incd_repair,_incd_repair,_incd_fuel];
 
 		// lucky ?
 		if (_incd == 0 || surfaceIsWater (getposATL _vehicle)) exitWith { _trigger = (time + _delay) };
 
 		_event_stared = true;
+		GRLIB_civilians_veh_incd = GRLIB_civilians_veh_incd + 1;
+		publicVariable "GRLIB_civilians_veh_incd";
 		diag_log format ["Civilian vehicle %1 incident %2 at %3", typeOf _vehicle, _incd , time];
 		_vehicle setVariable ["GRLIB_civ_incd", _incd, true];
 		_grp setCombatMode "BLUE";
@@ -125,6 +127,8 @@ while { alive _vehicle && alive _driver } do {
 		_event_stared = false;
 		deleteMarker _marker;
 		_trigger = (time + _delay);
+		GRLIB_civilians_veh_incd = GRLIB_civilians_veh_incd - 1;
+		publicVariable "GRLIB_civilians_veh_incd";
 	};
 
 	sleep 5;
