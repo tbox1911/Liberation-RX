@@ -23,7 +23,10 @@ switch (_cmd) do {
 	};
 	case "unlock" : {
 		_vehicle setVehicleLock "UNLOCKED";
-		[_vehicle , "UNLOCKED"] remoteExec ["setVehicleLock", 2];
+		if (!isServer) then {
+			[_vehicle , "UNLOCKED"] remoteExec ["setVehicleLock", 2];
+			sleep 1;
+		};
 		_vehicle lockCargo false;
 		_vehicle lockDriver false;
 		for "_i" from 0 to _cargo_path do { _vehicle lockCargo [_i, false] };
@@ -33,7 +36,10 @@ switch (_cmd) do {
 	};
 	case "abandon" : {
 		_vehicle setVehicleLock "UNLOCKED";
-		[_vehicle , "UNLOCKED"] remoteExec ["setVehicleLock", 2];
+		if (!isServer) then {
+			[_vehicle , "UNLOCKED"] remoteExec ["setVehicleLock", 2];
+			sleep 1;
+		};
 		_vehicle lockCargo false;
 		_vehicle lockDriver false;
 		for "_i" from 0 to _cargo_path do { _vehicle lockCargo [_i, false] };
