@@ -15,7 +15,10 @@ waitUntil {sleep 0.5;!(isNull (findDisplay 46))};
 // Stop running
 (findDisplay 46) displayAddEventHandler ["KeyDown", {
 	if (!(_this select 1 in [actionKeys 'User11' select 0, actionKeys 'lookAround' select 0])) then {
-		if (AR_active) then {AR_active = false};
+		if (AR_active) then {
+			if (!isNull R3F_LOG_joueur_deplace_objet) then { player playMoveNow "AmovPercMstpSnonWnonDnon" };
+			AR_active = false;
+		};
 	};
 }];
 

@@ -35,4 +35,5 @@ player addEventHandler ["AnimDone", {
 	};
 	player playMoveNow AR_animation;
 }];
-if (!isNil "AR_animation") then { player playMoveNow AR_animation };
+
+if (AR_active) then { player playMoveNow AR_animation };
