@@ -78,7 +78,7 @@ while { alive _vehicle && alive _driver } do {
 
 			default {};
 		};
-		_wait_max = time + (20*60);
+		_wait_max = time + (10*60);
 	};
 
 	// Rescued
