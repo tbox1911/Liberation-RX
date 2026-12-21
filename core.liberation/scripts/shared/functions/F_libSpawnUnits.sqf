@@ -126,7 +126,7 @@ if (count _units == 0) exitWith { diag_log "--- LRX Error: created group is empt
 
 [_type, _units] spawn {
 	params ["_type", "_units"];
-	sleep 10;
+	sleep 5;
 	{
 		_x allowDamage true;
 		if !(_type in ["building", "diver", "guards", "para", "prisoner"]) then {

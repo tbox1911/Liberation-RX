@@ -27,9 +27,10 @@ while { GRLIB_endgame == 0 && ({alive _x} count (units _grp) > 0) } do {
 			};
 		};
 
-		if (_timer > 0) then {
-			{ [_x] call F_fixPosUnit; sleep 0.5 } forEach units _grp;
-		};
+		{ 
+			[_x] call F_fixPosUnit;
+			sleep 0.1;
+		} forEach (units _grp);
 
 		if (isNull _target) then {
 			if (!_patrol) then {
