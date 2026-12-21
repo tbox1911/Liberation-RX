@@ -9,9 +9,9 @@ if (count crew _vehicle > 0) exitWith { grpNull };
 
 private _vehicle_class = typeOf _vehicle;
 private _grp =_side createVehicleCrew _vehicle;
-sleep 0.5;
-private _crew = crew _vehicle;
-if (count _crew == 0) exitWith { diag_log format ["--- LRX can't create crew for vehicle %1", _vehicle_class]; grpNull };
+private _crews = crew _vehicle;
+if (count _crews == 0) exitWith { diag_log format ["--- LRX can't create crew for vehicle %1", _vehicle_class]; grpNull };
+{ _x allowDamage false } forEach _crews;
 
 // Drone / UAV / Aircraft / Statics
 if (_vehicle_class in uavs_vehicles || _vehicle_class isKindOf "Air") exitWith { _grp };
@@ -20,7 +20,6 @@ if (_vehicle_class in static_vehicles_AI) exitWith { _vehicle setAutonomous true
 private ["_unit", "_path"];
 {
 	_unit = _x;
-	_unit allowDamage false;
 	if (_mission_ai) then { _unit setVariable ["GRLIB_mission_AI", true, true] };
 	_unit addMPEventHandler ["MPKilled", { _this spawn kill_manager }];
 	_unit setSkill 0.65;
@@ -57,9 +56,9 @@ private ["_unit", "_path"];
 			_unit setUnitLoadout (getUnitLoadout (selectRandom civilians));
 		};
 	};
-} forEach _crew;
+} forEach _crews;
 
-_crew allowGetIn true;
+_crews allowGetIn true;
 _grp addVehicle _vehicle;
 
 if (_side == GRLIB_side_civilian) then {
@@ -73,7 +72,10 @@ if (_side == GRLIB_side_civilian) then {
 _vehicle allowCrewInImmobile [true, false];
 _vehicle setUnloadInCombat [true, false];
 
-sleep 1;
-{ _x allowDamage true } forEach _crew;
+[_crews] spawn {
+	params ["_crews"];
+	sleep 10;
+	{ _x allowDamage true } forEach _crews;
+};
 
 _grp;
