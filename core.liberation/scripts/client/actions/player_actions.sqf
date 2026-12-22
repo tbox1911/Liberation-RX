@@ -63,3 +63,6 @@ if (GRLIB_filter_arsenal == 4) then {
 player addAction ["<t color='#0080F0'>" + localize "STR_LOGISTIC_ACTION" + "</t> <img size='1' image='res\ui_veh.paa'/>","scripts\client\actions\do_logistic.sqf","",-985,false,true,"","call GRLIB_checkLogistic"];
 // AI Logistics Continue
 player addAction ["<t color='#0080F0'>" + localize "STR_LOGISTIC_CONTINUE" + "</t> <img size='1' image='res\ui_veh.paa'/>","scripts\client\actions\do_logistic.sqf","CONTINUE",-985,false,true,"","call GRLIB_checkLogisticContinue"];
+
+// PAR Revive Actions
+[player] remoteExec ["PAR_fn_addActions", 0, player];

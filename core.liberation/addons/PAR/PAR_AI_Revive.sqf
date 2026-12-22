@@ -65,26 +65,8 @@ PAR_graves = [
 	"Land_Grave_dirt_F"
 ];
 
-// PAR_grave_box_typename = "Land_PlasticCase_01_small_black_F";
-// PAR_Medikit = "Medikit";
-// PAR_AidKit = "FirstAidKit";
-
-// Grave Box
-PAR_grave_box = createVehicle [PAR_grave_box_typename, ([] call F_getFreePos), [], 0, "NONE"];
-[PAR_grave_box, playerbox_cargospace] remoteExec ["setMaxLoad", 2];
-PAR_grave_box allowDamage false;
-PAR_grave_box enableSimulationGlobal false;
-PAR_grave_box setVariable ["R3F_LOG_disabled", true, true];
-PAR_grave_box setVariable ["GRLIB_vehicle_owner", PAR_Grp_ID, true];
-player setvariable ["PAR_grave_box", PAR_grave_box, true];
-PAR_backup_loadout = [];
-PAR_weapons_state = ["", "", ""];
-
-// Grave Marker
-_marker = createMarkerLocal ["PAR_grave_box_marker", markers_reset];
-_marker setMarkerShapeLocal "ICON";
-_marker setMarkerTypeLocal "KIA";
-_marker setMarkerTextlocal format ["%1's Grave.", name player];
+// Init grave
+if (PAR_grave == 1) then { [] call PAR_init_grave };
 
 // Init player
 // [player] call player_init;
@@ -96,9 +78,6 @@ waituntil {sleep 1; !isNil {player getVariable ["GRLIB_Rank", nil]}};
 
 // AI Manager
 [] spawn PAR_AI_Manager;
-
-// Action Manager
-[] spawn PAR_ActionManager;
 
 private _enabled = ((["PAR_Revive"] call lrx_getParamValue) != 0);
 if (_enabled) then {

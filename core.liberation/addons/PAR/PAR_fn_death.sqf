@@ -51,9 +51,6 @@ if (_unit == player) then {
 		_unit setVariable ["GRLIB_TFAR_LR_config", (call TFAR_fnc_activeLrRadio) call TFAR_fnc_getLrSettings];
 	};
 
-	// Marker
-	if (PAR_grave == 0) then { "PAR_grave_box_marker" setMarkerPosLocal _pos };
-
 	// Respawn Penalty
 	if ([_unit] call F_getScore > (GRLIB_perm_log + 50)) then { [_unit, -10] remoteExec ["F_addScore", 2] };
 

@@ -1,7 +1,7 @@
 // PAR Global Functions - Client side
 PAR_AI_Manager = compileFinal preprocessFileLineNumbers "addons\PAR\PAR_AI_Manager.sqf";
-PAR_ActionManager = compileFinal preprocessFileLineNumbers "addons\PAR\PAR_ActionManager.sqf";
 PAR_fn_911 = compileFinal preprocessFileLineNumbers "addons\PAR\PAR_fn_911.sqf";
+PAR_fn_addActions = compileFinal preprocessFileLineNumbers "addons\PAR\PAR_fn_addAction.sqf";
 PAR_fn_checkMedic = compileFinal preprocessFileLineNumbers "addons\PAR\PAR_fn_checkMedic.sqf";
 PAR_fn_death = compileFinal preprocessFileLineNumbers "addons\PAR\PAR_fn_death.sqf";
 PAR_fn_eject = compileFinal preprocessFileLineNumbers "addons\PAR\PAR_fn_eject.sqf";
@@ -222,6 +222,35 @@ PAR_spawn_blood = {
 	_grbg;
 };
 
+PAR_init_grave = {
+	// Grave Box
+	PAR_grave_box = createVehicle [PAR_grave_box_typename, ([] call F_getFreePos), [], 0, "NONE"];
+	[PAR_grave_box, playerbox_cargospace] remoteExec ["setMaxLoad", 2];
+	PAR_grave_box allowDamage false;
+	PAR_grave_box enableSimulationGlobal false;
+	PAR_grave_box setVariable ["R3F_LOG_disabled", true, true];
+	PAR_grave_box setVariable ["GRLIB_vehicle_owner", PAR_Grp_ID, true];
+	player setvariable ["PAR_grave_box", PAR_grave_box, true];
+	PAR_backup_loadout = [];
+	PAR_weapons_state = ["", "", ""];
+
+	// Grave Marker
+	_marker = createMarkerLocal ["PAR_grave_box_marker", markers_reset];
+	_marker setMarkerShapeLocal "ICON";
+	_marker setMarkerTypeLocal "KIA";
+	_marker setMarkerTextlocal format ["%1's Grave.", name player];
+
+	// Grave Name
+	addMissionEventHandler ["Draw3D",{
+		private _near_grave = nearestObjects [player, PAR_graves, 2];
+		if (count (_near_grave) > 0) then {
+			private _grave = _near_grave select 0;
+			private _grave_pos = ASLToAGL getPosASL _grave;
+			drawIcon3D [getMissionPath "res\skull.paa", [1,1,1,1], _grave_pos vectorAdd [0, 0, 1], 2, 2, 0, (_grave getVariable ["PAR_grave_message", ""]), 2, 0.05, "RobotoCondensed", "center"];
+		};
+	}];
+};
+
 // AI Section
 PAR_fn_AI_Damage_EH = {
 	params ["_unit"];
@@ -238,4 +267,5 @@ PAR_fn_AI_Damage_EH = {
 	_unit setVariable ["PAR_AI_score", ((GRLIB_rank_level find (rank _unit)) + 1) * 5, true];
 	_unit setVariable ["PAR_revive_history", []];
 	_unit setVariable ["GRLIB_can_speak", true, true];
+	[_unit] remoteExec ["PAR_fn_addActions", 0, _unit];
 };

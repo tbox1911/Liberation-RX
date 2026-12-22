@@ -76,7 +76,9 @@ waitUntil { sleep 0.5; startgame == 1 };
 
 [_unit] call player_EH;
 [_unit] call player_init;
-_unit setvariable ["PAR_grave_box", PAR_grave_box, true];
+if (PAR_grave == 1) then {
+    _unit setvariable ["PAR_grave_box", PAR_grave_box, true];
+};
 
 // Keep player first / Reset group
 if (count (units GRLIB_player_group) > 1) then {
