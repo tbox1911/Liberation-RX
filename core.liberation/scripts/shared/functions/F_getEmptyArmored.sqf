@@ -27,12 +27,11 @@ while { alive _vehicle && local _vehicle } do {
         private _grp = group _gunner;
         private _count = count (units _grp);
         if (_count >= 2) then {
-            sleep 60;
-            // waituntil driver is onboard + timer
-            // waitUntil {
-            //     sleep 10;
-            //     !isNull (driver _vehicle)
-            // };
+            private _timer = time + 60;
+            waitUntil {
+                sleep 10;
+                (!isNull (driver _vehicle) || time > _timer)
+            };
             if (!isNull (driver _vehicle)) then {
                 [_grp, getPos _vehicle, GRLIB_sector_size] spawn defence_ai;
             };
