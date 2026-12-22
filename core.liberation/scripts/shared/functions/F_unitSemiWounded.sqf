@@ -18,18 +18,20 @@ if (isPlayer _unit) exitWith {
     "colorCorrections" ppEffectAdjust [1, 1.6, -0.35, [1, 1, 1, 0], [1, 1, 1, 0], [0.75, 0.25, 0, 1.0]];
     "colorCorrections" ppEffectCommit 0;
     "colorCorrections" ppEffectEnable true;
-    sleep 5;
+    sleep 3;
     "colorCorrections" ppEffectAdjust [1, 1, 0, [0,0,0,0], [1,1,1,1], [1,0,0,0]];
     "colorCorrections" ppEffectCommit 2;
     "colorCorrections" ppEffectEnable false;
     "filmGrain" ppEffectEnable false;
     [3000] call BIS_fnc_bloodEffect;
-    sleep 5;
-    [3000] call BIS_fnc_bloodEffect;
+    //sleep 3;
+    //[3000] call BIS_fnc_bloodEffect;
     _unit setUnconscious false;
     showChat true;
     _unit setVariable ["GRLIB_isLucky", nil];
 };
+
+if (count([getPosATL _unit, GRLIB_sector_size] call F_getNearbyPlayers) == 0) exitWith {};
 
 _unit setUnconscious true;
 _unit setVariable ["GRLIB_isLucky", 1];
@@ -39,7 +41,7 @@ if ([_unit] call PAR_is_wounded) exitWith {
 };
 
 _unit setUnconscious false;
-sleep 5 + (floor random 20);
+sleep 5 + (floor random 15);
 if (alive _unit) then {
     if (PAR_AidKit in (items _unit) || PAR_Medikit in (items _unit)) then {
         _unit action ["HealSoldierSelf", _unit];
