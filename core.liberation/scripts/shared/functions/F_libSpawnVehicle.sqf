@@ -1,24 +1,24 @@
 params [
-	"_sectorpos",
-	"_classname",
-	["_size", 5],
-	["_side", GRLIB_side_enemy],
-	["_type", "infantry"],
-	["_crewed", true],
-	["_mission_ai", false]
+	"_spawn_pos",					// position to spawn
+	"_classname",					// classname of vehicle to spawn
+	["_size", 5],					// size of area to search for safe spawn
+	["_side", GRLIB_side_enemy],	// side of vehicle to spawn
+	["_type", "infantry"],			// crew of vehicle (infantry, guards, para)
+	["_crewed", true],				// if true, vehicle will be crewed
+	["_mission_ai", false]			// if true, vehicle will be mission AI
 ];
 
-if (isNil "_sectorpos" || isNil "_classname") exitWith { objNull };
+if (isNil "_spawn_pos" || isNil "_classname") exitWith { objNull };
 
 private _classname_bak = _classname;
 private _vehicle = objNull;
-private _spawn_pos = _sectorpos;
+private _spawn_pos = _spawn_pos;
 private _airveh_alt = 300;
 private _water_mode = 0;
 private _sea_deep = 0;
 
 if (_classname isKindOf "Air") then {
-	_spawn_pos = [_sectorpos, _side] call F_getAirSpawn;
+	_spawn_pos = [_spawn_pos, _side] call F_getAirSpawn;
 	if (count _spawn_pos > 0) then {
 		if (_classname isKindOf "Plane") then { _airveh_alt = 500 };
 		if (GRLIB_SOG_enabled || GRLIB_SPE_enabled) then { _airveh_alt = 350 };
@@ -27,11 +27,11 @@ if (_classname isKindOf "Air") then {
 		_vehicle = createVehicle [_classname, _spawn_pos, [], 50, "FLY"];
 		_vehicle setVariable ["GRLIB_vehicle_init", true, true];
 		_vehicle allowDamage false;
-		_vehicle setDir (_vehicle getDir _sectorpos);
+		_vehicle setDir (_vehicle getDir _spawn_pos);
 		_vehicle setPosATL _spawn_pos;
 		_vehicle setVelocityModelSpace [0, 80, 0];
 	} else {
-		diag_log format ["--- LRX Error: Cannot find Air spawn for position %1", _sectorpos];
+		diag_log format ["--- LRX Error: Cannot find Air spawn for position %1", _spawn_pos];
 		_vehicle = objNull;	
 	};
 } else {
@@ -62,11 +62,11 @@ if (_classname isKindOf "Air") then {
 
 	if (_classname != "") then {
 		if (_size != 0) then {
-			_spawn_pos = [_sectorpos, _size, _water_mode] call F_findSafePlace;
+			_spawn_pos = [_spawn_pos, _size, _water_mode] call F_findSafePlace;
 		};
 
 		if (count _spawn_pos == 0) exitWith {
-			diag_log format ["--- LRX Error: Cannot find place to build vehicle %1 at position %2", _classname, _sectorpos];
+			diag_log format ["--- LRX Error: Cannot find place to build vehicle %1 at position %2", _classname, _spawn_pos];
 		};		
 
 		_vehicle = createVehicle [_classname, _spawn_pos, [], 5, "NONE"];
@@ -82,7 +82,7 @@ if (_classname isKindOf "Air") then {
 };
 
 if (_classname == "" || isNull _vehicle) exitWith {
-	diag_log format ["--- LRX Error: Cannot build vehicle (%1) at position %2", _classname_bak, _sectorpos];
+	diag_log format ["--- LRX Error: Cannot build vehicle (%1) at position %2", _classname_bak, _spawn_pos];
 	objNull;
 };
 
@@ -157,10 +157,8 @@ if (_side == GRLIB_side_enemy) then {
 	};
 
 	// Search Gunner
-	if (_classname in (militia_vehicles + light_vehicles + heavy_vehicles)) then {
-		if (_vehicle isKindOf "LandVehicle") then {
-			[_vehicle] spawn F_getEmptyArmored;
-		};
+	if (_vehicle isKindOf "LandVehicle") then {
+		[_vehicle] spawn F_getEmptyArmored;
 	};
 
 	// Preset Inventory
@@ -169,7 +167,7 @@ if (_side == GRLIB_side_enemy) then {
 
 [_vehicle] spawn {
 	params ["_vehicle"];
-	sleep 1;
+	sleep 2;
 	if (_vehicle isKindOf "LandVehicle") then { [_vehicle] call F_vehicleUnflip };
 	sleep 4;
 	_vehicle setDamage 0;
