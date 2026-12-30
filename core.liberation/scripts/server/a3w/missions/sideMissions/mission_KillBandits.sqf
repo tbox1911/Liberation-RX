@@ -58,7 +58,7 @@ _setupObjects = {
 
 	_aiGroup = createGroup [GRLIB_side_enemy, true];
 	private _grp = [_missionPos, _vehicle_seat, "bandits", false] call createCustomGroup;
-	[_vehicle1, units _grp] call F_manualCrew;
+	{ _x moveInAny _vehicle1 } forEach (units _grp);
 	(units _grp) joinSilent _aiGroup;
 	_vehicle1 setVariable ["GRLIB_vehicle_owner", "public", true];
 	sleep 1;
@@ -74,7 +74,7 @@ _setupObjects = {
 	// veh2
 	private _vehicle2 = [_missionPos, _bandits_car, 0, GRLIB_side_enemy, "", false, true] call F_libSpawnVehicle;
 	private _grp = [_missionPos, _vehicle_seat, "bandits", false] call createCustomGroup;
-	[_vehicle2, units _grp] call F_manualCrew;
+	{ _x moveInAny _vehicle2 } forEach (units _grp);
 	(units _grp) joinSilent _aiGroup;
 	_vehicle2 setVariable ["GRLIB_vehicle_owner", "public", true];
 
@@ -86,7 +86,7 @@ _setupObjects = {
 	// veh3
 	private _vehicle3 = [_missionPos, _bandits_car, 0, GRLIB_side_enemy, "", false, true] call F_libSpawnVehicle;
 	private _grp = [_missionPos, _vehicle_seat, "bandits", false] call createCustomGroup;
-	[_vehicle3, units _grp] call F_manualCrew;
+	{ _x moveInAny _vehicle3 } forEach (units _grp);
 	(units _grp) joinSilent _aiGroup;
 	_vehicle3 setVariable ["GRLIB_vehicle_owner", "public", true];
 	(driver _vehicle3) doMove (_convoy_destinations select 1);

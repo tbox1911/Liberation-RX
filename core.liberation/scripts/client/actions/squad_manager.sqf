@@ -17,7 +17,7 @@ while {true} do {
 				if (count _list > 0) then {
 					player sideChat format ["%1 board in %2!", _my_squad, [_veh_player] call F_getLRXName];
 					doStop _list;
-					[_veh_player, _list, false] call F_manualCrew;
+					{ _x moveInCargo _veh_player; sleep 0.5 } forEach _list;
 					sleep 5;
 				};
 			} else {

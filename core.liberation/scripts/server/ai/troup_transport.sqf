@@ -14,7 +14,7 @@ private _unitclass = opfor_squad_8_standard select [0, (_cargo_seat_free min 8)]
 
 // Board in
 private _troup_group = [_start_pos, _unitclass, GRLIB_side_enemy, "cargo"] call F_libSpawnUnits;
-[_vehicle, (units _troup_group)] call F_manualCrew;
+{ _x moveInCargo _vehicle } forEach (units _troup_group);
 (units _troup_group) joinSilent _transport_group;
 _transport_group selectLeader _driver;
 

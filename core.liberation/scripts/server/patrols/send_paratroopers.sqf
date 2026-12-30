@@ -73,7 +73,7 @@ if (_cargo_seat_free == 0) exitWith {
 
 private _unitclass = _para_squad select [0, _cargo_seat_free];
 private _para_group = [_spawnpos, _unitclass, GRLIB_side_enemy, "para"] call F_libSpawnUnits;
-[_vehicle, (units _para_group)] call F_manualCrew;
+{ _x moveInCargo _vehicle } forEach (units _para_group);
 
 // Move to obj
 [_vehicle, 3600] call F_setUnitTTL;

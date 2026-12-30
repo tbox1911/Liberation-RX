@@ -84,7 +84,6 @@ F_lessLoadedHC = compileFinal preprocessFileLineNumbers "scripts\shared\function
 F_libSpawnUnits = compileFinal preprocessFileLineNumbers "scripts\shared\functions\F_libSpawnUnits.sqf";
 F_libSpawnVehicle = compileFinal preprocessFileLineNumbers "scripts\shared\functions\F_libSpawnVehicle.sqf";
 F_loadoutPrice = compileFinal preprocessFileLineNumbers "scripts\shared\functions\F_loadoutPrice.sqf";
-F_manualCrew = compileFinal preprocessFileLineNumbers "scripts\shared\functions\F_manualCrew.sqf";
 F_nearestPosition = compileFinal preprocessFileLineNumbers "scripts\shared\functions\F_nearestPosition.sqf";
 F_notice_ammo = compileFinal preprocessFileLineNumbers "scripts\shared\functions\F_notice_ammo.sqf";
 F_notice_bad = compileFinal preprocessFileLineNumbers "scripts\shared\functions\F_notice_bad.sqf";

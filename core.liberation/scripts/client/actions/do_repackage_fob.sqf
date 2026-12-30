@@ -65,8 +65,10 @@ if (dorepackage > 0) then {
 
 	if (dorepackage == 3) then {
 		player moveInDriver _fob_box;
-		[_fob_box, _list_redep] call F_manualCrew;
-		{ _x allowDamage true } forEach _list_redep;
+		{
+			_x moveInAny _fob_box;
+			_x allowDamage true;
+		} forEach _list_redep;
 		titleText ["" ,"BLACK IN", 3];
 		sleep 1;
 		disableUserInput false;
