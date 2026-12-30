@@ -88,10 +88,6 @@ if (do_teleport == 1) then { (_display displayCtrl 1620) ctrlSetChecked true };
 // Zeus mode ?
 if (player in (call BIS_fnc_listCuratorPlayers)) then { ctrlEnable [1625, false] };
 
-// Capture Sector ?
-private _sector = [GRLIB_sector_size, player] call F_getNearestSector;
-if (_sector == "" || _sector in blufor_sectors) then { ctrlEnable [1627, false] };
-
 // GC
 if (GRLIB_force_cleanup) then { ctrlEnable [1629, false] };
 
@@ -279,7 +275,7 @@ while { alive player && dialog } do {
 				waitUntil {uiSleep 0.3; (!(dialog) || !(alive player)) };
 				_admin_msg = format ["Admin (%1) export the save game (%2)", name player, GRLIB_save_key];
 			};
-			{ ctrlEnable [_x, true] } foreach _button_controls;			
+			{ ctrlEnable [_x, true] } foreach _button_controls;
 			{ ctrlShow [_x, false] } foreach _output_controls;
 		};
 	};
@@ -342,6 +338,27 @@ while { alive player && dialog } do {
 
 	if (do_capture == 1) then {
 		do_capture = 0;
+		createDialog "liberation_halo";
+		waitUntil { dialog };
+		dojump = 0;
+		halo_position = getPosATL player;
+		"spawn_marker" setMarkerTextLocal (localize "STR_ADMIN_CAPTURE");
+		ctrlSetText [201, toUpper (localize "STR_ADMIN_CAPTURE")];
+		ctrlSetText [202, (localize "STR_ADMIN_CAPTURE")];
+		onMapSingleClick {
+			halo_position = _pos;
+			true;
+		};
+		while { dialog && alive player && dojump == 0 } do {
+			"spawn_marker" setMarkerPosLocal halo_position;
+			sleep 0.2;
+		};
+		onMapSingleClick "";
+		closeDialog 0;
+		"spawn_marker" setMarkerPosLocal markers_reset;
+		"spawn_marker" setMarkerTextLocal "";
+		private _sector = [GRLIB_sector_size, halo_position] call F_getNearestSector;
+		if (_sector == "" || _sector in blufor_sectors) exitWith { closeDialog 0 };
 		["capture", _sector] remoteExec ["admin_menu_remote_call", 2];
 		_msg = format [localize "STR_SECTOR_FORCEFULLY_CAPTURED", markerText _sector];
 		_admin_msg = format [localize "STR_ADMIN_FORCE_CAPTURE_SECTOR", name player, markerText _sector];
@@ -389,7 +406,6 @@ while { alive player && dialog } do {
 	if (do_kill == 1) then {
 		do_kill = 0;
 		_pos = getPosATL player;
-		if (_sector != "") then { _pos = markerPos _sector };
 		["kill", _pos] remoteExec ["admin_menu_remote_call", 2];
 		_text = [_pos] call F_getLocationName;
 		_msg = format [localize "STR_ENEMY_KILLED_BY_ADMIN", _text];
