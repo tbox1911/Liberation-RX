@@ -29,7 +29,7 @@ _classnames_to_destroy append all_buildings_classnames + list_static_weapons;
 
 private _sleep = 0.05;
 if (surfaceIsWater _fob_pos) then {
-	_classnames_to_destroy append support_vehicles_classname;
+	_classnames_to_destroy append support_vehicles_classnames;
 	_sleep = 0;
 };
 

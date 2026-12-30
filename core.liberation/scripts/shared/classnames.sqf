@@ -270,8 +270,8 @@ if (!GRLIB_chopper_enabled) then {
 	support_vehicles = support_vehicles select { (_x select 0) != huron_typename };
 };
 
-support_vehicles_classname = support_vehicles apply { _x select 0 };
-support_vehicles_classname = support_vehicles_classname arrayIntersect support_vehicles_classname;
+support_vehicles_classnames = support_vehicles apply { _x select 0 };
+support_vehicles_classnames = support_vehicles_classnames arrayIntersect support_vehicles_classnames;
 
 // RESPAWN VEHICLES
 if (isNil "respawn_vehicles_west") then { respawn_vehicles_west = [] };

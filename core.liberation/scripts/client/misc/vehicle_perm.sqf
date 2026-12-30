@@ -64,7 +64,7 @@ if (!(_role == "cargo" || _vehicle_class in list_static_weapons)) then {
 			_msg = localize "STR_PERMISSION_NO_VIP";
 		};
 
-		if (_vehicle_class in support_vehicles_classname && _score < GRLIB_perm_inf) then {
+		if (_vehicle_class in support_vehicles_classnames && _score < GRLIB_perm_inf) then {
 			_doeject = true;
 			_msg = localize "STR_PERMISSION_NO_SUP";
 		};
