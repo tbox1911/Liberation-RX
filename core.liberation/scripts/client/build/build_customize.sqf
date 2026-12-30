@@ -105,7 +105,7 @@ switch _classname do {
             _radius = 8;
             _dist = 6;
         };
-        if (_classname isKindOf "LandVehicle") then {
+        if (_classname isKindOf "Truck_F") then {
             _rotation = 90;
         };
     };
