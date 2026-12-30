@@ -500,6 +500,8 @@ while {true} do {
 				};
 				// Preset Inventory
 				[_vehicle] call F_vehiclePreset;
+				// Reveal vehicle
+				{_x reveal [_vehicle, 4]} forEach (groups GRLIB_side_friendly);
 			};
 
 			// A3 / R3F Inventory

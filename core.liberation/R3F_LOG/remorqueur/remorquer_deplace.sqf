@@ -76,8 +76,12 @@ if (R3F_LOG_mutex_local_verrou) then {
 
 		// Lock Vehicles
 		if (_objet isKindOf "AllVehicles") then {
-			[_objet] call F_vehicleGetOwnership;
-			[_objet, "lock", PAR_Grp_ID] call F_vehicleLock;
+			if (local _objet) then {
+				[_objet, "lock", PAR_Grp_ID] call F_vehicleLock;
+			} else {
+				[_objet, "lock", PAR_Grp_ID] remoteExec ["F_vehicleLock", 2];
+				sleep 1;
+			};
 		};
 
 		detach player;

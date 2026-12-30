@@ -44,8 +44,12 @@ if (R3F_LOG_mutex_local_verrou) then {
 
 		// Unlock Vehicles
 		if (_objet isKindOf "AllVehicles") then {
-			[_objet] call F_vehicleGetOwnership;
-			[_objet, "unlock"] call F_vehicleLock;
+			if (local _objet) then {
+				[_objet, "unlock"] call F_vehicleLock;
+			} else {
+				[_objet, "unlock"] remoteExec ["F_vehicleLock", 2];
+				sleep 1;
+			};
 			[_objet] spawn F_vehicleUnflip;
 		};
 
