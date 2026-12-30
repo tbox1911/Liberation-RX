@@ -62,6 +62,8 @@ if (!isDedicated && hasInterface) then {
 
 if (abort_loading) exitWith {
 	GRLIB_init_server = false;
+	GRLIB_LRX_server_params_loaded = true;
+	publicVariable "GRLIB_LRX_server_params_loaded";	
 	publicVariable "GRLIB_init_server";
 	publicVariable "abort_loading";
 	publicVariable "abort_loading_msg";
@@ -84,6 +86,8 @@ if (isServer) then {
 
 if (abort_loading) exitWith {
 	GRLIB_init_server = false;
+	GRLIB_LRX_server_params_loaded = true;
+	publicVariable "GRLIB_LRX_server_params_loaded";
 	publicVariable "GRLIB_init_server";
 	publicVariable "abort_loading";
 	publicVariable "abort_loading_msg";
