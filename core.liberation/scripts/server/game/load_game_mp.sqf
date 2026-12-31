@@ -190,6 +190,7 @@ if (!isNil "_lrx_liberation_savegame") then {
 	if (count buildings_to_load == 0) exitWith {};
 	diag_log format ["--- LRX Load Game %1 objects to load...", count buildings_to_load];
 
+	private ["_nextclass","_nextpos","_nextdir","_nextr3f","_owner","_hascrew"];
 	private _s1 = [];
 	private _s2 = [];
 	private _s3 = [];
@@ -212,7 +213,7 @@ if (!isNil "_lrx_liberation_savegame") then {
 		_nextpos = _x select 1;
 		_nextdir = _x select 2;
 		_nextr3f = false;
-		if (!isNil {_x select 3}) then { _nextr3f = true };
+		if (count _x > 3) then { _nextr3f = true };
 
 		_nextbuilding = createVehicle [_nextclass, zeropos, [], 100, "CAN_COLLIDE"];
 		_nextbuilding allowDamage false;
@@ -257,11 +258,10 @@ if (!isNil "_lrx_liberation_savegame") then {
 		_nextclass = _x select 0;
 		_nextpos = _x select 1;
 		_nextdir = _x select 2;
-
-		private _owner = "";
-		if (count _x > 4) then {
-			_owner = _x select 4;
-		};
+		_nextr3f = false;
+		if (count _x > 3) then { _nextr3f = _x select 3 };
+		_owner = "";
+		if (count _x > 4) then { _owner = _x select 4 };
 
 		_nextbuilding = createVehicle [_nextclass, zeropos, [], 100, "CAN_COLLIDE"];
 		_nextbuilding allowDamage false;
@@ -341,6 +341,10 @@ if (!isNil "_lrx_liberation_savegame") then {
 				_nextbuilding setVariable ["R3F_LOG_disabled", false, true];
 			};
 		};
+
+		if (_nextclass in support_vehicles_classnames) then {
+			_nextbuilding setVariable ["R3F_LOG_disabled", _nextr3f, true];
+		};
 	} foreach _s2;
 
 	// Vehicles
@@ -348,16 +352,10 @@ if (!isNil "_lrx_liberation_savegame") then {
 		_nextclass = _x select 0;
 		_nextpos = _x select 1;
 		_nextdir = _x select 2;
-
-		private _hascrew = false;
-		if (count _x > 3) then {
-			_hascrew = _x select 3;
-		};
-
-		private _owner = "";
-		if (count _x > 4) then {
-			_owner = _x select 4;
-		};
+		_hascrew = false;
+		if (count _x > 3) then { _hascrew = _x select 3 };
+		_owner = "";
+		if (count _x > 4) then { _owner = _x select 4 };
 
 		_nextbuilding = createVehicle [_nextclass, zeropos, [], 100, "CAN_COLLIDE"];
 		_nextbuilding allowDamage false;

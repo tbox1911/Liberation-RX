@@ -96,5 +96,7 @@ GRLIB_checkPackBeacon = {
 
 GRLIB_checkAction_LockPos = {
 	params ["_target", "_unit"];
-	(GRLIB_player_is_menuok && GRLIB_player_near_fob && PAR_Grp_ID == [GRLIB_player_nearest_fob] call F_getFobOwner && !(_target getVariable ["R3F_LOG_disabled", false]) && (typeOf _target) in (all_buildings_classnames + support_vehicles_classnames))
+	private _class = typeOf _target;
+	(GRLIB_player_is_menuok && GRLIB_player_near_fob && PAR_Grp_ID == [GRLIB_player_nearest_fob] call F_getFobOwner && !(_target getVariable ["R3F_LOG_disabled", false]) &&
+	(_class in all_buildings_classnames || (_class in support_vehicles_classnames && !(_class isKindOf "AllVehicles"))))
 };

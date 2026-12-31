@@ -119,6 +119,10 @@ if (GRLIB_endgame >= 1 || GRLIB_global_stop == 1) then {
 							};
 							_default = false;
 						};
+						if (_nextclass in support_vehicles_classnames) then {
+							buildings_to_save pushback [_nextclass, _savedpos, _nextdir, _r3f_state, _owner];
+							_default = false;
+						};
 						if (_default) then {
 							buildings_to_save pushback [_nextclass, _savedpos, _nextdir, _hascrew, _owner];
 						};

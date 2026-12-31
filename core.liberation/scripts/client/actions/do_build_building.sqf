@@ -65,6 +65,7 @@ if (_classname in [storage_medium_typename, storage_large_typename]) then {
 
 // Medical Tent
 if (_classname == medic_heal_typename && _classname isKindOf "Land_MedicalTent_01_base_F") then {
+    _vehicle setVariable ["GRLIB_vehicle_owner", _owner, true];
     private _med_floor_class = selectRandom ["Land_MedicalTent_01_floor_light_F", "Land_MedicalTent_01_floor_dark_F"];
     private _med_floor = createVehicle [_med_floor_class, _veh_pos, [], 0, "CAN_COLLIDE"];
     _med_floor setVectorDirAndUp [_veh_dir, _veh_vup];
