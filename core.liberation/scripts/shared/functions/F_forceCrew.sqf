@@ -11,12 +11,13 @@ private _vehicle_class = typeOf _vehicle;
 private _grp =_side createVehicleCrew _vehicle;
 private _crews = crew _vehicle;
 if (count _crews == 0) exitWith { diag_log format ["--- LRX can't create crew for vehicle %1", _vehicle_class]; grpNull };
-{ _x allowDamage false } forEach _crews;
 
 // Drone / UAV / Aircraft / Statics
 if (_vehicle_class in uavs_vehicles || _vehicle_class isKindOf "Air") exitWith { _grp };
 if (_vehicle_class in static_vehicles_AI) exitWith { _vehicle setAutonomous true; _grp };
 
+// Protect crew
+{ _x allowDamage false } forEach _crews;
 private ["_unit", "_path"];
 {
 	_unit = _x;
