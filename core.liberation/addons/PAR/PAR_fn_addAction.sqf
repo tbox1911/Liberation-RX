@@ -7,18 +7,18 @@ if (PAR_revive == 0) exitWith {};
 if (!hasInterface || isNull _unit) exitWith {};
 
 // Drag
-_unit addAction ["<t color='#C90000'>" + localize "STR_PAR_AC_02" + "</t>", "addons\PAR\PAR_fn_drag.sqf", ["action_drag"], 9, false, true, "", "alive _target && (isNull objectParent _target) && ([_target] call PAR_is_wounded) && !PAR_isDragging", 3];
+_unit addAction ["<t color='#C90000'>" + localize "STR_PAR_AC_02" + " " + ([_unit] call get_player_name) + "</t>", "addons\PAR\PAR_fn_drag.sqf", ["action_drag"], 9, false, true, "", "_this != _target && alive _target && (isNull objectParent _target) && ([_target] call PAR_is_wounded) && !PAR_isDragging", 3];
 
 // Release
-_unit addAction ["<t color='#C90000'>" + localize "STR_PAR_AC_03" + "</t>", { PAR_isDragging = false }, ["action_release"], 10, true, true, "", "PAR_isDragging"];
+_unit addAction ["<t color='#C90000'>" + localize "STR_PAR_AC_03" + " " + ([_unit] call get_player_name) + "</t>", { PAR_isDragging = false }, ["action_release"], 10, true, true, "", "_this != _target && PAR_isDragging"];
 
 // Heal
 [
     _unit,
-    "<t color='#00C900'>" + localize "STR_PAR_AC_01" + "</t>",
+    "<t color='#00C900'>" + localize "STR_PAR_AC_01" + " " + ([_unit] call get_player_name)+ "</t>",
     "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_reviveMedic_ca.paa","\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_reviveMedic_ca.paa",
     "
-        (alive _target && _this distance _target <= 3) &&
+        (_this != _target && alive _target && _this distance _target <= 3) &&
         (_target getVariable ['PAR_isUnconscious', false]) &&
         (_target getVariable ['PAR_isDragged',0] == 0) &&
         (PAR_revive == 1 || [_this] call PAR_has_medikit || [_this] call PAR_is_medic)
